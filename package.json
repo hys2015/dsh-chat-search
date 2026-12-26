@@ -1,0 +1,62 @@
+{
+  "name": "dsh-chat-search",
+  "version": "0.1.0",
+  "description": "对话内容搜索：支持当前会话内检索定位高亮，以及跨工作区全部会话全文检索（中文/代码子串）并一键跳转。",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hys2015/dsh-chat-search.git"
+  },
+  "homepage": "https://github.com/hys2015/dsh-chat-search#readme",
+  "bugs": {
+    "url": "https://github.com/hys2015/dsh-chat-search/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.19",
+    "dsh": ">=0.3.0-rc.2 <0.4.0-0"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "dsh",
+    "search",
+    "chat-search",
+    "full-text-search",
+    "sqlite",
+    "fts5"
+  ],
+  "scripts": {
+    "test": "node --test test/extract.test.js test/index-store.test.js test/host.test.js test/client.test.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    }
+  }
+}

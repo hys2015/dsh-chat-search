@@ -1,0 +1,4 @@
+- insert:
+    - id: chat-search
+      name: dsh-chat-search
+      config: {}
