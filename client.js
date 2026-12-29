@@ -1411,9 +1411,20 @@ window.__ModuleLoader__.load({
                 h('option', { key: 'all', value: '' }, '全部工作区'),
                 currentWorkspaceId !== '' ? h('option', { key: 'cur', value: '__current__' }, '仅当前工作区') : null,
                 ...workspaces.map((ws) => {
+                  let wsPath = typeof ws.path === 'string' ? ws.path.trim() : ''
+                  if (wsPath === '' && typeof ws.defaultEnvironmentId === 'string' && ws.defaultEnvironmentId !== '') {
+                    const environments = workspacesSnap && Array.isArray(workspacesSnap.environments)
+                      ? workspacesSnap.environments
+                      : []
+                    const env = environments.find((entry) => entry && entry.environmentId === ws.defaultEnvironmentId)
+                    const firstDir = env && Array.isArray(env.resources)
+                      ? env.resources.find((resource) => resource && typeof resource.path === 'string' && resource.path.trim() !== '')
+                      : null
+                    if (firstDir !== null) wsPath = firstDir.path.trim()
+                  }
                   const label = (typeof ws.title === 'string' && ws.title.trim() !== '')
                     ? ws.title.trim()
-                    : (basenameOfPath(ws.path) || ws.workspaceId)
+                    : (basenameOfPath(wsPath) || ws.workspaceId)
                   return h('option', { key: ws.workspaceId, value: ws.workspaceId }, label)
                 }),
                 h('option', { key: 'ungrouped', value: UNGROUPED_FILTER }, '未分组'),

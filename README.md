@@ -6,7 +6,7 @@
 <p>当前会话浮条 · 跨工作区全文检索 · SQLite FTS5 Trigram · 当前屏优先定位 · CSS Highlight 零侵入高亮</p>
 
 <p>
-  <a href="https://github.com/hys2015/dsh-chat-search/releases/tag/v0.1.0"><img alt="version" src="https://img.shields.io/badge/version-0.1.0-4D6BFE?style=flat-square"></a>
+  <a href="https://github.com/hys2015/dsh-chat-search/releases/tag/v0.1.1"><img alt="version" src="https://img.shields.io/badge/version-0.1.1-4D6BFE?style=flat-square"></a>
   <img alt="DSH compatibility" src="https://img.shields.io/badge/DSH-%3E%3D0.3.0--rc.2-4D6BFE?style=flat-square">
   <img alt="Node requirement" src="https://img.shields.io/badge/Node-%3E%3D22.19%20(node%3Asqlite)-4D6BFE?style=flat-square">
   <img alt="zero token injection" src="https://img.shields.io/badge/Token%20%E6%B3%A8%E5%85%A5-0%20%E5%BC%80%E9%94%80-2ea043?style=flat-square">
@@ -35,24 +35,24 @@
 
 ## 快速安装
 
-要求：Node `>=22.19`（使用内置 `node:sqlite`，零 C++ 原生编译）与 DSH `>=0.3.0-rc.2 <0.4.0-0`（在 DSH `0.3.0-rc.4` / Host Node `v24.22.3` 实测验证）。
+要求：Node `>=22.19`（使用内置 `node:sqlite`，零 C++ 原生编译）与 DSH `>=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`（在 DSH `0.3.0-rc.4` / `0.4.0-rc.1` 与 Host Node `v24.22.3` 实测验证）。
 
 **方式一：图形化安装（桌面应用 / Web 设置页，推荐）**
 
-打开 `设置 → 插件 → 添加插件`，填入固定版本（已验证 `0.1.0`）：
+打开 `设置 → 插件 → 添加插件`，填入固定版本（已验证 `0.1.1`）：
 
 ```text
-github:hys2015/dsh-chat-search#v0.1.0
+github:hys2015/dsh-chat-search#v0.1.1
 ```
 
 **方式二：命令行安装**
 
 ```sh
 # 桌面端（DeepSeek Harness Desktop）
-dsh plugin --profile desktop add github:hys2015/dsh-chat-search#v0.1.0
+dsh plugin --profile desktop add github:hys2015/dsh-chat-search#v0.1.1
 
 # Web 端（dsh web）
-dsh plugin --profile web add github:hys2015/dsh-chat-search#v0.1.0
+dsh plugin --profile web add github:hys2015/dsh-chat-search#v0.1.1
 ```
 
 <details>
@@ -179,7 +179,7 @@ dsh plugin --profile desktop add "file:<本仓库路径>"
 
 | 项目 | 支持范围 / 说明 |
 | --- | --- |
-| DSH 版本 | `>=0.3.0-rc.2 <0.4.0-0`（在 `0.3.0-rc.4` 实测验证） |
+| DSH 版本 | `>=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`（在 `0.3.0-rc.4` / `0.4.0-rc.1` 实测验证） |
 | Node 运行时 | `>=22.19`（内置 `node:sqlite`；已在 Host Node `v24.22.3` 实测） |
 | 运行端 | DeepSeek Harness Desktop（桌面端）、`dsh web`（Web 端） |
 | 安装形态 | 纯 JS Bundle，无 `postinstall` / C++ 原生编译依赖 |
@@ -229,6 +229,7 @@ npm test
 
 ## 版本记录
 
+- **0.1.1** 适配 DSH 0.4.0-rc.1（兼容 `sessionQuery.readSurface()` 与 0.4 工作区 `environments` 目录结构），并新增系列化插件图标 `icon.svg`。
 - **0.1.0** 首个公开版本：当前会话搜索浮条（当前屏优先定位、动态避让右侧抽屉、切换会话自动隐藏与清空、`loadThrough` 历史拉取、CSS Custom Highlight 高亮）与全部会话跨工作区 SQLite FTS5 `trigram` + 短词回退检索弹窗。
 
 ## 参与贡献

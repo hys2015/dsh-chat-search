@@ -1,0 +1,24 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dsh-chat-search-base" x1="6" y1="9" x2="26" y2="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6FA8FF" />
+      <stop offset="1" stop-color="#4460E6" />
+    </linearGradient>
+    <linearGradient id="dsh-chat-search-accent" x1="18.5" y1="18.5" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38DAE8" />
+      <stop offset="1" stop-color="#20AED4" />
+    </linearGradient>
+    <mask id="dsh-chat-search-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36">
+      <rect width="36" height="36" fill="#FFFFFF" />
+      <circle cx="23.4" cy="23.4" r="7.4" fill="#000000" />
+    </mask>
+  </defs>
+  <g mask="url(#dsh-chat-search-cutout)">
+    <rect x="12.5" y="5.5" width="17" height="14" rx="3.5" fill="#7DB3FF" fill-opacity="0.46" />
+    <path d="M9 9.5 H21.5 A3.5 3.5 0 0 1 25 13 V21.5 A3.5 3.5 0 0 1 21.5 25 H12.6 L8 28.65 Q7 29.45 7 28.15 V24.37 A3.5 3.5 0 0 1 5.5 21.5 V13 A3.5 3.5 0 0 1 9 9.5 Z" fill="url(#dsh-chat-search-base)" />
+    <rect x="9.5" y="14.2" width="10" height="2.1" rx="1.05" fill="#FFFFFF" />
+    <rect x="9.5" y="18.4" width="6.2" height="2.1" rx="1.05" fill="#99F6FA" />
+  </g>
+  <circle cx="23.4" cy="23.4" r="4.8" stroke="url(#dsh-chat-search-accent)" stroke-width="2.5" />
+  <path d="M27 27 L29.9 29.9" stroke="url(#dsh-chat-search-accent)" stroke-width="2.7" stroke-linecap="round" />
+</svg>

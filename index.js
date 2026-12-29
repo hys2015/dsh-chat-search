@@ -120,7 +120,18 @@ async function readWorkspaceMap(ctx) {
     if (!Array.isArray(list)) return map
     for (const ws of list) {
       if (!ws || typeof ws !== 'object') continue
-      const wsPath = typeof ws.path === 'string' ? ws.path.trim() : ''
+      let wsPath = typeof ws.path === 'string' ? ws.path.trim() : ''
+      if (wsPath === '' && typeof ws.defaultEnvironmentId === 'string' && ws.defaultEnvironmentId !== '') {
+        // DSH 0.4: a workspace owns environments; its main directory lives here.
+        try {
+          const envMap = registry.environments && typeof registry.environments.mainDirectory === 'function'
+            ? registry.environments.mainDirectory(ws.defaultEnvironmentId)
+            : null
+          if (typeof envMap === 'string') wsPath = envMap.trim()
+        } catch {
+          // Keep empty path.
+        }
+      }
       const rawTitle = typeof ws.title === 'string' ? ws.title.trim() : ''
       const info = {
         workspaceId: typeof ws.workspaceId === 'string' ? ws.workspaceId : '',
@@ -198,16 +209,28 @@ async function resolveColdTitle(ctx, sessionId, fallbackTitle) {
   return title
 }
 
-export async function readSingleSessionEvents(ctx, sessionId) {
-  const sessionQuery = serviceOf(ctx, 'sessionQuery')
-  if (sessionQuery !== null && typeof sessionQuery.readSessionSurface === 'function') {
+/**
+ * Read one session's events through the session query service, supporting both
+ * the DSH 0.3 name (readSessionSurface) and the DSH 0.4 name (readSurface).
+ */
+async function readSessionSurface(sessionQuery, sessionId) {
+  if (sessionQuery === null || sessionQuery === undefined) return null
+  for (const method of ['readSessionSurface', 'readSurface']) {
+    if (typeof sessionQuery[method] !== 'function') continue
     try {
-      const snap = await sessionQuery.readSessionSurface(sessionId)
+      const snap = await sessionQuery[method](sessionId)
       if (snap && Array.isArray(snap.events)) return snap.events
     } catch {
-      // Fall through to live session lookup.
+      // Fall through to the next method or caller fallback.
     }
   }
+  return null
+}
+
+export async function readSingleSessionEvents(ctx, sessionId) {
+  const sessionQuery = serviceOf(ctx, 'sessionQuery')
+  const queried = await readSessionSurface(sessionQuery, sessionId)
+  if (queried !== null) return queried
   const live = liveSessionOf(ctx, sessionId)
   if (live && typeof live.snapshotEvents === 'function') {
     const events = live.snapshotEvents()
@@ -319,15 +342,7 @@ export async function syncCorpus(ctx, store, options = {}) {
       continue
     }
 
-    let events = null
-    if (sessionQuery !== null && typeof sessionQuery.readSessionSurface === 'function') {
-      try {
-        const snap = await sessionQuery.readSessionSurface(sessionId)
-        if (snap && Array.isArray(snap.events)) events = snap.events
-      } catch {
-        events = null
-      }
-    }
+    const events = await readSessionSurface(sessionQuery, sessionId)
     if (events === null) continue
     const messages = extractMessagesFromEvents(events)
     const title = await resolveColdTitle(ctx, sessionId, headerTitle)
